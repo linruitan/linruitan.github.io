@@ -1591,3 +1591,55 @@ img { filter: var(--img-dim); }
 }
 .facts-link { border: none; }
 .facts-link:hover b { color: var(--ochre-ink); }
+
+/* =====================================================================
+   "Listen to the whole sutra" link (Buddhism translations page):
+   a small round play mark beside a two-line title, between hairlines
+   ===================================================================== */
+.listen-block {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 8px 0 40px;
+  padding: 18px 4px;
+  border: none;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: inherit;
+  transition: padding-left .35s cubic-bezier(.2,.8,.2,1);
+}
+.listen-mark {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  color: var(--ochre-ink);
+  transition: transform .35s ease, color .25s ease;
+}
+.listen-mark circle { transition: fill .3s ease; }
+.listen-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.listen-zh {
+  font-family: var(--serif-zh);
+  font-size: 18px;
+  letter-spacing: .06em;
+  line-height: 1.5;
+  color: var(--ink);
+  transition: color .25s ease;
+}
+.listen-en {
+  font-family: var(--serif-en);
+  font-size: 15.5px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--ink-faint);
+}
+.listen-block:hover, .listen-block:focus-visible { padding-left: 14px; }
+.listen-block:hover .listen-zh, .listen-block:focus-visible .listen-zh { color: var(--ochre-ink); }
+.listen-block:hover .listen-mark, .listen-block:focus-visible .listen-mark { transform: scale(1.06); }
+.listen-block:hover .listen-mark circle, .listen-block:focus-visible .listen-mark circle { fill: rgba(168,102,43,.1); }
+@media (max-width: 720px) {
+  .listen-block { gap: 14px; padding: 16px 0; }
+  .listen-mark { flex-basis: 40px; width: 40px; height: 40px; }
+  .listen-zh { font-size: 16.5px; }
+  .listen-en { font-size: 14.5px; }
+}
+.listen-block + p { margin-bottom: 32px; }
